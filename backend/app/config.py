@@ -136,7 +136,7 @@ class Settings(BaseSettings):
         description="Base URL (e.g., https://example.com) used when constructing absolute media links",
     )
     gcp_tts_credentials_path: Optional[str] = Field(
-        ".json",
+        "/opt/app/json.production",
         env="GCP_TTS_CREDENTIALS_PATH",
         description="Absolute path to the Google Cloud Text-to-Speech service account JSON.",
     )
@@ -228,7 +228,7 @@ class Settings(BaseSettings):
 
     # Final model_config (server env file)
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=" /opt/app/env.production",
         env_file_encoding="utf-8",
         extra="allow",
     )
